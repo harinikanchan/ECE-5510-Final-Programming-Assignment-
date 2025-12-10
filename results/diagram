@@ -1,0 +1,22 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("data.csv")
+
+# keep only parallel implementations
+df = df[df["implementation"].isin(["lock", "lockfree"])]
+
+plt.figure(figsize=(6,4))
+for impl in ["lock", "lockfree"]:
+    sub = df[df["implementation"] == impl]
+    plt.plot(sub["threads"], sub["throughput_ops_sec"],
+             marker="o", label=impl)
+
+plt.xlabel("Thread Count")
+plt.ylabel("Throughput (ops/sec)")
+plt.title("Throughput vs Thread Count")
+plt.legend()
+plt.grid(True)
+
+plt.tight_layout()
+plt.savefig("throughput_vs_threads.pdf")   # or .png
